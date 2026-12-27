@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="tools">
+  <form method="get" role="search">
+    <input name="tag" value="{{ word }}" placeholder="Tìm theo tag, ví dụ: cat" aria-label="Tìm theo tag">
+    <button>Tìm</button>
+    {% if word %}<a href="{{ url_for('gallery') }}">Xem tất cả</a>{% endif %}
+  </form>
+  <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="file" name="photo" accept="image/jpeg,image/png" required aria-label="Chọn ảnh">
+    <button>Tải ảnh lên</button>
+  </form>
+</div>
+
+<h1>{% if word %}{{ photos|length }} ảnh có tag “{{ word }}”{% else %}Ảnh của bạn ({{ photos|length }}){% endif %}</h1>
+
+{% if photos %}
+<div class="grid">
+  {% for photo in photos %}
+  <article>
+    <img src="{{ photo_url(photo.s3_key) }}" alt="{{ photo.original_name }}" loading="lazy">
+    <div class="info">
+      <p class="name" title="{{ photo.original_name }}">{{ photo.original_name }}</p>
+      <p class="tags">
+        {% for tag in photo.tags %}<a href="{{ url_for('gallery', tag=tag.name) }}">{{ tag.name }} {{ "%.0f"|format(tag.confidence) }}%</a>
+        {% else %}<span>Chưa nhận ra nội dung</span>{% endfor %}
+      </p>
+      <form method="post" action="{{ url_for('delete', photo_id=photo.id) }}" onsubmit="return confirm('Xóa ảnh này?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="link">Xóa ảnh</button>
+      </form>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">{% if word %}Không có ảnh nào khớp. Tag của Rekognition là tiếng Anh, ví dụ: cat, beach, motorcycle.{% else %}Chưa có ảnh nào. Chọn một ảnh JPG hoặc PNG để bắt đầu.{% endif %}</p>
+{% endif %}
+{% endblock %}

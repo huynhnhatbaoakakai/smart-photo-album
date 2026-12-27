@@ -1,0 +1,30 @@
+:root { --ink: #1c2b2a; --soft: #5b6b69; --line: #d5dedc; --page: #f3f6f5; --main: #0b6b5f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--main); }
+.demo { margin: 0; padding: 8px 16px; background: #ffe9b0; color: #4d3800; text-align: center; font-size: 14px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 22px; margin: 24px 0 16px; }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; }
+input { font: inherit; padding: 9px 12px; border: 1px solid #9aaba8; border-radius: 6px; background: #fff; color: inherit; min-width: 0; max-width: 100%; }
+button { font: inherit; font-weight: 600; padding: 9px 16px; border: 1px solid var(--main); border-radius: 6px; background: var(--main); color: #fff; cursor: pointer; }
+button.link { padding: 4px 0; border: 0; background: none; color: #a02c2c; font-weight: 400; text-decoration: underline; }
+:focus-visible { outline: 3px solid #e09f1f; outline-offset: 2px; }
+.notice { margin: 0 0 16px; padding: 10px 14px; background: #dcefeb; border-radius: 6px; }
+.tools form { min-width: 0; max-width: 100%; }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+.card { flex-direction: column; align-items: stretch; gap: 14px; max-width: 380px; margin: 40px auto; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.card h1, .card p { margin: 0; }
+.card label { display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
+.card input { color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+article { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+article img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+.info { padding: 12px 14px; }
+.info p { margin: 0 0 8px; }
+.name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.tags a { padding: 2px 8px; background: #e4f0ee; border-radius: 4px; text-decoration: none; }
+.tags span, .empty { color: var(--soft); }
